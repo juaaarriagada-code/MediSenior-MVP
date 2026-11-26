@@ -26,10 +26,17 @@ function ownRecord(list,id,owner){const x=list.find(x=>x.id===id&&x.owner===owne
 function requireAdult(u){if(u.role!=='adulto')fail(403,'Solo el adulto mayor puede realizar esta acción.');}
 function connection(u,carerId){const x=db.connections.find(c=>c.owner===u.id&&c.carerId===carerId);if(!x)fail(404,'La persona no pertenece a tu red de apoyo.');return x;}
 function medication(body){const name=String(body.name||'').trim(),dose=String(body.dose||'').trim();const times=body.times;if(!name||name.length>100)fail(400,'Ingresa un nombre válido (máximo 100 caracteres).');if(!dose||dose.length>100)fail(400,'Ingresa una dosis informativa (máximo 100 caracteres).');if(!Array.isArray(times)||!times.length||times.length>12||times.some(t=>!/^([01]\d|2[0-3]):[0-5]\d$/.test(t)))fail(400,'Indica al menos un horario válido HH:MM.');if(new Set(times).size!==times.length)fail(400,'No se permiten horarios duplicados.');return {name,dose,times:[...times].sort()};}
-function appointment(body){const title=String(body.title||'').trim(),datetime=String(body.datetime||'');if(!title||title.length>120)fail(400,'Ingresa la descripción o especialidad.');if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(datetime)||!Number.isFinite(new Date(datetime).valueOf())||new Date(datetime).toISOString().slice(0,16)!==datetime) {
- // datetime-local is interpreted in UTC to ensure calendar validity; no timezone conversion in stored strings.
- fail(400,'Fecha u hora inválida.'); }
- return {title,datetime};}
+function appointment(body){
+ const title=String(body.title||'').trim(),datetime=String(body.datetime||'');
+ if(!title||title.length>120)fail(400,'Ingresa la descripción o especialidad.');
+ // datetime-local supplies a wall-clock date/time without a time zone. Validate
+ // calendar components against UTC ONLY for canonical validation; do not shift
+ // the stored appointment according to the server's time zone.
+ if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(datetime))fail(400,'Fecha u hora inválida.');
+ const parsed=new Date(datetime+':00Z');
+ if(!Number.isFinite(parsed.valueOf())||parsed.toISOString().slice(0,16)!==datetime)fail(400,'Fecha u hora inválida.');
+ return {title,datetime};
+}
 function permitted(u){return db.connections.filter(c=>c.carerId===u.id).map(c=>({adult:db.users.find(x=>x.id===c.owner)?.name||'Adulto mayor',owner:c.owner,medications:db.medications.filter(m=>m.owner===c.owner&&c.medIds.includes(m.id)),appointments:db.appointments.filter(a=>a.owner===c.owner&&c.appIds.includes(a.id))}));}
 function manageAlerts(u){ // Alerta dentro de aplicación cuando el horario coincide, sin suponer servicio push en segundo plano
  const minute=new Date().toTimeString().slice(0,5); const day=new Date().toLocaleDateString('en-CA');
