@@ -1,6 +1,6 @@
-# Estado de historias y trazabilidad · MediSenior MVP (versión inicial)
+# Estado de historias y trazabilidad · MediSenior MVP (actualización para examen final)
 
-Basado en el informe de segunda entrega, sección 5.2 y DoD en sección 6.3. Los identificadores **no se cambian**.
+Basado en el informe de segunda entrega, sección 5.2 y DoD en sección 6.3. Los identificadores **no se cambian**. Revisión documental: 17 de diciembre de 2026; la fecha de esta actualización no representa la fecha de implementación de las funcionalidades.
 
 | Historia | Implementación actual | Evidencia automatizada | DoD final |
 |---|---|---|---|
@@ -24,6 +24,24 @@ Basado en el informe de segunda entrega, sección 5.2 y DoD en sección 6.3. Los
 | HU-18 Revocar | Desmarcar permisos o eliminar cuidador, efecto inmediato en nuevas consultas | Prueba de revocación | **Pendiente:** revisión y CA-18-3 si aplica |
 | RT-01 Calidad y operación | Pruebas API y documentación, sin despliegue seguro ni RNF integrales | npm test | **Pendiente** |
 
+## Resumen del estado individual de las HU
+- **15 HU con funcionalidad implementada y DoD todavía pendiente de cierre:** HU-01 a HU-07, HU-09 a HU-12 y HU-15 a HU-18.
+- **2 HU con implementación parcial y sin DoD completa:** HU-08 y HU-14.
+- **1 HU no iniciada:** HU-13.
+- **RT-01:** avances técnicos y documentación, con pendientes de verificación y operación.
+
+Los estados anteriores no equivalen a aceptación final por el Product Owner. La matriz de arriba conserva los motivos individuales de cada pendiente.
+
+## Decisión de priorización del incremento
+Se priorizó la secuencia **acceso → medicamentos → citas → red de apoyo** para demostrar un flujo de valor completo, con dos perfiles y permisos explícitos sobre registros concretos. Las HU-15 a HU-18 se adelantaron por su integración funcional verificable: un adulto mayor decide qué mostrar, el cuidador solo consulta lo permitido y la revocación se refleja en consultas posteriores.
+
+Las HU-08, HU-13 y HU-14 se postergaron o limitaron porque los avisos completos requieren programación fiable en segundo plano, permisos y pruebas de entrega en distintos dispositivos/estados, además de validar criterios temporales y su integración con medicamentos y citas. La implementación parcial de alertas dentro de la app **no sustituye** esos criterios.
+
+## Evidencia de planificación y ciclo del Sprint académico
+El informe actualizado del proyecto organiza el incremento en el período **23–26 de noviembre de 2026** como reconstrucción de planificación a partir de artefactos; no se atribuyen reuniones con actas inexistentes. El historial de GitHub respalda cambios de código y documentación el **24 de noviembre** y una corrección de HU-09 el **26 de noviembre**. La asignación individual de responsables debe contrastarse con los registros reales del equipo antes de declararse definitiva.
+
+Etapas: selección y planificación del alcance; construcción de PWA/API; validación de funciones, permisos y citas; corrección HU-09, pruebas y registro de cambios.
+
 ## Definición de Terminado (DoD) original
 Historia lista únicamente cuando cumple todos sus criterios de aceptación; incluye pruebas positivas y negativas aplicables; no presenta defectos que impidan uso o vulneren permisos; está integrada; ha sido revisada por **una persona distinta** de quien la desarrolla; el PO ha comprobado los criterios; documentación y trazabilidad están actualizadas; y verifica RNF aplicables. No se ha realizado aún revisión externa ni aceptación formal de usuario.
 
@@ -31,12 +49,14 @@ Historia lista únicamente cuando cumple todos sus criterios de aceptación; inc
 - `npm test` ejecutado con **5 pruebas de integración de API aprobadas** al preparar la versión inicial.
 - Los pasos en `PLAN_DEMO.md` permiten validar manualmente funciones por perfil.
 - No se han medido formalmente latencias, disponibilidad, contraste ni tasas de éxito de adultos mayores.
-- No se ha desplegado un backend en internet ni se ha publicado un repositorio remoto.
+- Repositorio remoto existente: https://github.com/juaaarriagada-code/MediSenior-MVP (rama `master`). Se observaron 7 commits originales; se realizó una edición posterior del README cuya publicación requiere confirmación en GitHub. **La visibilidad pública todavía no está comprobada**.
+- Se comprobó manualmente acceso desde un teléfono a la aplicación ejecutada en un computador mediante red local compartida. Esto no equivale a despliegue público, HTTPS ni evaluación formal de accesibilidad.
+- En el commit `8f4b170` (26/11/2026) se documentó la corrección de validación de fecha/hora para HU-09.
 
 ## Trabajo que falta para llegar al máximo nivel de la pauta
 1. Validar tecnología de despliegue HTTPS y persistencia apta para más de un equipo, manteniendo permisos.
 2. Implementar recordatorios persistentes HU-08 y citas HU-13 con pruebas en dispositivo/entorno acordado.
 3. Completar pruebas automatizadas por historia y controles de acceso directo, revisión cruzada y validación PO.
 4. Medir tiempos y accesibilidad de HU-02, HU-03, HU-05, HU-10 con los criterios definidos.
-5. Publicar en GitHub; conservar historial frecuente, demostrar pruebas y README.
-6. Documentar con fechas reales la revisión, resultados, defectos, responsables y próximo incremento.
+5. Completar la revisión de seguridad de archivos e historial, cambiar la visibilidad del repositorio GitHub a **pública** y comprobar acceso desde una sesión sin autenticar; conservar historial, pruebas y README actualizado.
+6. Confirmar responsables y fechas con evidencias del equipo; documentar revisión, resultados, defectos y próximo incremento, sin atribuir actividades a fechas no verificadas.
