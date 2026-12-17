@@ -64,13 +64,28 @@ MediSenior_MVP/
 - **HU-08** solo genera avisos de medicamentos dentro de la aplicación cuando se consulta la sección a la hora coincidente. No se garantiza entrega en segundo plano ni tolerancia máxima de 1 minuto. **HU-13** (avisos de citas) está pendiente. No afirmar DoD completo para estas historias.
 - Los umbrales de respuesta, accesibilidad y otras RNF necesitan validación formal con entorno acordado y evidencias.
 
-## GitHub (acción manual que debe completar el equipo)
-Si este proyecto incluye `.git` verás varios commits locales descriptivos asociados a HU. Para publicar:
-1. Crea un repositorio **privado** en GitHub.
-2. En la carpeta del proyecto: `git remote add origin URL_DE_TU_REPOSITORIO`.
-3. Ejecuta `git branch -M main` y `git push -u origin main`.
-4. Verifica que `data.json` no se haya subido y que `npm test` se ejecute en la copia.
-5. Escribe el enlace real en el informe antes de entregarlo. **No hay enlace GitHub publicado automáticamente**.
+## Repositorio GitHub
+
+El código fuente de MediSenior está alojado en:
+
+https://github.com/juaaarriagada-code/MediSenior-MVP
+
+**Rama principal:** `master`.
+
+El historial registra siete commits iniciales relacionados con la interfaz PWA, autenticación, medicamentos, citas, red de apoyo, documentación y corrección de errores.
+
+El repositorio contiene el código fuente, las instrucciones de ejecución y las pruebas automatizadas.
+
+Para validar el proyecto:
+1. Descargar el repositorio mediante **Code > Download ZIP**.
+2. Descomprimir el archivo y abrir una terminal en la carpeta del proyecto.
+3. Ejecutar `npm test` para verificar las pruebas automatizadas.
+4. Ejecutar `npm start` e ingresar a `http://127.0.0.1:3000`.
+5. Utilizar las cuentas ficticias indicadas anteriormente.
+
+**Publicación:** la visibilidad pública está pendiente de verificación y revisión de seguridad. No debe declararse pública hasta comprobar el acceso sin iniciar sesión.
+
+**Protección de datos:** `data.json` está excluido del repositorio mediante `.gitignore`. No utilizar información médica real.
 
 ## Trazabilidad
 Consulta `docs/ESTADO_Y_TRAZABILIDAD.md`. No declarar una historia como terminada únicamente por tener código. La DoD exige criterios, pruebas positivas/negativas, revisión por otra persona, validación por PO e integración/documentación.
